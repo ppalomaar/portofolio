@@ -1,32 +1,41 @@
+"use client";
+
 import { motion } from "framer-motion";
-import { Github, Youtube, MessageCircle } from "lucide-react";
-import { useState, useEffect } from "react";
+import { Youtube, MessageCircle } from "lucide-react";
+import { useState, useEffect, useMemo } from "react";
 
 export function Hero() {
   const [currentText, setCurrentText] = useState("");
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isDeleting, setIsDeleting] = useState(false);
-  
-  const texts = ["Pelajar", "Newbie", "Developer"];
-  
+
+  const texts = useMemo(
+    () => [
+      "Information Systems Graduate (GPA 3.87)",
+      "Data Analytics & Visualization Enthusiast",
+      "Logistics & ATM Data Intern at BRI",
+    ],
+    []
+  );
+
   useEffect(() => {
     const timeout = setTimeout(() => {
       const current = texts[currentIndex];
-      
+
       if (isDeleting) {
-        setCurrentText(prev => prev.slice(0, -1));
+        setCurrentText((prev) => prev.slice(0, -1));
       } else {
-        setCurrentText(prev => current.slice(0, prev.length + 1));
+        setCurrentText((prev) => current.slice(0, prev.length + 1));
       }
-      
+
       if (!isDeleting && currentText === current) {
         setTimeout(() => setIsDeleting(true), 1500);
       } else if (isDeleting && currentText === "") {
         setIsDeleting(false);
-        setCurrentIndex(prev => (prev + 1) % texts.length);
+        setCurrentIndex((prev) => (prev + 1) % texts.length);
       }
     }, isDeleting ? 100 : 150);
-    
+
     return () => clearTimeout(timeout);
   }, [currentText, isDeleting, currentIndex, texts]);
 
@@ -42,7 +51,7 @@ export function Hero() {
         >
           <img
             src="https://files.catbox.moe/qfamnx.jpg"
-            alt="Aka Profile Photo"
+            alt="Paloma Ransi Profile Photo"
             className="w-24 h-24 rounded-full mx-auto object-cover border-4 border-neutral-200 dark:border-neutral-700 shadow-lg"
             loading="eager"
             width="96"
@@ -57,7 +66,7 @@ export function Hero() {
           transition={{ duration: 0.6, ease: "easeOut" }}
           className="text-4xl lg:text-6xl font-bold text-neutral-900 dark:text-neutral-100 mb-4"
         >
-          aka
+          Paloma Ransi
         </motion.h1>
 
         {/* Age and Location */}
@@ -67,7 +76,7 @@ export function Hero() {
           transition={{ duration: 0.6, ease: "easeOut", delay: 0.1 }}
           className="text-lg text-neutral-600 dark:text-neutral-400 mb-2"
         >
-          15 tahun • Sumatera Barat
+          Surabaya, East Java • UPN &ldquo;Veteran&rdquo; Jawa Timur
         </motion.p>
 
         {/* Typing Effect Subtitle */}
@@ -88,7 +97,7 @@ export function Hero() {
           transition={{ duration: 0.6, ease: "easeOut", delay: 0.2 }}
           className="text-lg italic text-neutral-500 dark:text-neutral-400 mb-8"
         >
-          "gw hanya pemula 🗿"
+          &ldquo;Turning raw data and operational workflows into clear insights.&rdquo;
         </motion.p>
 
         {/* WhatsApp Contact Button */}
@@ -116,14 +125,6 @@ export function Hero() {
           transition={{ duration: 0.6, ease: "easeOut", delay: 0.4 }}
           className="flex justify-center space-x-4"
         >
-          <a
-            href="https://github.com/akaanakbaik"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="p-3 rounded-full bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-400 hover:bg-neutral-200 dark:hover:bg-neutral-700 hover:scale-110 transition-all duration-300"
-          >
-            <Github className="w-6 h-6" />
-          </a>
           <a
             href="https://www.youtube.com/@always-aka"
             target="_blank"
