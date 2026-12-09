@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Youtube, MessageCircle } from "lucide-react";
+import { MessageCircle } from "lucide-react";
 import { useState, useEffect, useMemo } from "react";
 
 export function Hero() {
@@ -50,9 +50,9 @@ export function Hero() {
           className="mb-8"
         >
           <img
-            src="https://files.catbox.moe/qfamnx.jpg"
+            src="/profile.jpeg"
             alt="Paloma Ransi Profile Photo"
-            className="w-24 h-24 rounded-full mx-auto object-cover border-4 border-neutral-200 dark:border-neutral-700 shadow-lg"
+            className="w-24 h-24 rounded-full mx-auto object-cover object-top border-4 border-neutral-200 dark:border-neutral-700 shadow-lg"
             loading="eager"
             width="96"
             height="96"
@@ -105,33 +105,15 @@ export function Hero() {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: "easeOut", delay: 0.3 }}
-          className="mb-8"
         >
           <a
-            href="https://wa.me/6281266950382"
+            href="https://wa.me/6289528108486"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center px-6 py-3 bg-green-500 hover:bg-green-600 text-white rounded-full font-medium transition-all duration-300 hover:scale-105 shadow-lg hover:shadow-xl"
           >
             <MessageCircle className="w-5 h-5 mr-2" />
             Hubungi via WhatsApp
-          </a>
-        </motion.div>
-
-        {/* Social Buttons */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: "easeOut", delay: 0.4 }}
-          className="flex justify-center space-x-4"
-        >
-          <a
-            href="https://www.youtube.com/@always-aka"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="p-3 rounded-full bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-400 hover:bg-neutral-200 dark:hover:bg-neutral-700 hover:scale-110 transition-all duration-300"
-          >
-            <Youtube className="w-6 h-6" />
           </a>
         </motion.div>
       </div>
