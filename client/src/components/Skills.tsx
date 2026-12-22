@@ -6,7 +6,6 @@ import {
   BarChart3,
   FileSpreadsheet,
   LineChart,
-  MapPin,
 } from "lucide-react";
 
 export function Skills() {
@@ -61,12 +60,6 @@ export function Skills() {
       color: "text-cyan-500",
       hoverColor: "hover:ring-cyan-500/20",
     },
-    {
-      name: "Google My Maps",
-      icon: MapPin,
-      color: "text-rose-500",
-      hoverColor: "hover:ring-rose-500/20",
-    },
   ];
 
   return (
@@ -86,19 +79,20 @@ export function Skills() {
         </motion.h2>
 
         {/* Skill Progress Bars */}
-        <div className="grid md:grid-cols-2 gap-8 mb-12">
+        <div className="grid md:grid-cols-2 gap-8 mb-12 items-stretch">
           {skillBars.map((item) => (
             <motion.div
               key={item.label}
               initial={{ opacity: 0, y: 30 }}
               animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
               transition={{ duration: 0.6, ease: "easeOut", delay: item.delay }}
+              className="flex flex-col justify-between"
             >
-              <div className="flex justify-between items-center mb-2">
-                <span className="text-lg font-medium text-neutral-700 dark:text-neutral-300">
+              <div className="flex justify-between items-start gap-3 mb-2">
+                <span className="text-base sm:text-lg font-medium leading-snug text-neutral-700 dark:text-neutral-300">
                   {item.label}
                 </span>
-                <span className="text-sm text-neutral-500 dark:text-neutral-400">
+                <span className="text-sm leading-snug text-neutral-500 dark:text-neutral-400 shrink-0 tabular-nums pt-0.5">
                   {item.value}%
                 </span>
               </div>
