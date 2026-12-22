@@ -25,8 +25,8 @@ export function About() {
             transition={{ duration: 0.6, ease: "easeOut", delay: 0.1 }}
             className="text-lg leading-relaxed mb-6 text-neutral-600 dark:text-neutral-300"
           >
-            Halo! Saya Aka, seorang pelajar dari sekolah SMAN 1 LEMBAH MELINTANG.
-            Perjalanan saya dimulai dari rasa ingin tahu tentang bagaimana cara kerja aplikasi dan website yang sering kita gunakan sehari-hari.
+            Hello! Im Paloma Ransi, an Information Systems fresh graduate from UPN Veteran Jawa Timur
+            (GPA 3.87). My journey started with turning messy data into clear stories. 
           </motion.p>
 
           <motion.p
@@ -35,9 +35,9 @@ export function About() {
             transition={{ duration: 0.6, ease: "easeOut", delay: 0.2 }}
             className="text-lg leading-relaxed text-neutral-600 dark:text-neutral-300"
           >
-            Saat ini saya fokus mengembangkan bot WhatsApp dengan arsitektur modular, web applications menggunakan teknologi modern,
-            dan sistem otomasi yang dapat membantu mempermudah berbagai aktivitas downloader dan sebagai fun. Saya percaya bahwa teknologi dapat menjadi
-            solusi untuk masalah sehari-hari, dan terus belajar untuk menciptakan inovasi yang bermanfaat bagi banyak orang.
+            Right now, Im focused on data and business analytics using Excel, SQL, Python, Tableau, and Looker Studio
+            to uncover coverage gaps, automate reporting, and support practical decisions. I believe good data
+            makes everyday choices sharper, and I keep building to turn complex numbers into insights people can actually use.
           </motion.p>
         </div>
       </div>

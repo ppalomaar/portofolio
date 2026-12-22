@@ -11,52 +11,60 @@ export function Hero() {
 
   const texts = useMemo(
     () => [
-      "Information Systems Graduate (GPA 3.87)",
-      "Data Analytics & Visualization Enthusiast",
-      "Logistics & ATM Data Intern at BRI",
+      "Information Systems Graduate (GPA 3.87)", //[cite: 2]
+      "Data Analytics & Visualization Enthusiast", //[cite: 1, 2]
+      "Logistics & ATM Data Intern at BRI", //[cite: 1]
     ],
     []
   );
 
   useEffect(() => {
-    const timeout = setTimeout(() => {
-      const current = texts[currentIndex];
+    const current = texts[currentIndex];
 
+    if (!isDeleting && currentText === current) {
+      const holdTimeout = setTimeout(() => {
+        setIsDeleting(true);
+      }, 1500);
+      return () => clearTimeout(holdTimeout);
+    }
+
+    if (isDeleting && currentText === "") {
+      const switchTimeout = setTimeout(() => {
+        setIsDeleting(false);
+        setCurrentIndex((prev) => (prev + 1) % texts.length);
+      }, 100);
+      return () => clearTimeout(switchTimeout);
+    }
+
+    const typingTimeout = setTimeout(() => {
       if (isDeleting) {
         setCurrentText((prev) => prev.slice(0, -1));
       } else {
         setCurrentText((prev) => current.slice(0, prev.length + 1));
       }
-
-      if (!isDeleting && currentText === current) {
-        setTimeout(() => setIsDeleting(true), 1500);
-      } else if (isDeleting && currentText === "") {
-        setIsDeleting(false);
-        setCurrentIndex((prev) => (prev + 1) % texts.length);
-      }
     }, isDeleting ? 100 : 150);
 
-    return () => clearTimeout(timeout);
+    return () => clearTimeout(typingTimeout);
   }, [currentText, isDeleting, currentIndex, texts]);
 
   return (
     <section className="min-h-screen flex items-center justify-center px-4 md:px-6 lg:px-12">
-      <div className="max-w-[65ch] mx-auto text-center">
+      <div className="w-full max-w-[65ch] mx-auto flex flex-col items-center text-center">
         {/* Profile Photo */}
         <motion.div
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.3, ease: "easeOut" }}
-          className="mb-8"
+          className="mb-8 flex justify-center"
         >
-          <img
-            src="/profile.jpeg"
-            alt="Paloma Ransi Profile Photo"
-            className="w-24 h-24 rounded-full mx-auto object-cover object-top border-4 border-neutral-200 dark:border-neutral-700 shadow-lg"
-            loading="eager"
-            width="96"
-            height="96"
-          />
+          <div className="relative w-28 h-28 md:w-32 md:h-32 rounded-full overflow-hidden border-4 border-neutral-200 dark:border-neutral-700 shadow-lg shrink-0">
+            <img
+              src="/profile.jpeg"
+              alt="Paloma Ransi Profile Photo" //[cite: 1]
+              className="w-full h-full object-cover object-[50%_20%]"
+              loading="eager"
+            />
+          </div>
         </motion.div>
 
         {/* Name */}
@@ -69,7 +77,7 @@ export function Hero() {
           Paloma Ransi
         </motion.h1>
 
-        {/* Age and Location */}
+        {/* Location & University */}
         <motion.p
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
@@ -84,10 +92,10 @@ export function Hero() {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: "easeOut", delay: 0.1 }}
-          className="text-xl lg:text-2xl text-neutral-600 dark:text-neutral-400 mb-6 h-8"
+          className="text-xl lg:text-2xl text-neutral-600 dark:text-neutral-400 mb-6 min-h-[2rem] flex items-center justify-center"
         >
           <span>{currentText}</span>
-          <span className="animate-pulse">|</span>
+          <span className="animate-pulse ml-0.5">|</span>
         </motion.div>
 
         {/* Quote */}
@@ -105,9 +113,10 @@ export function Hero() {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: "easeOut", delay: 0.3 }}
+          className="flex justify-center"
         >
           <a
-            href="https://wa.me/6289528108486"
+            href="https://wa.me/6289528108486" //[cite: 1]
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center px-6 py-3 bg-green-500 hover:bg-green-600 text-white rounded-full font-medium transition-all duration-300 hover:scale-105 shadow-lg hover:shadow-xl"
